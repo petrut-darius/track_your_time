@@ -58,7 +58,9 @@ final class AdminVoter extends Voter
                     }
 
                     if(in_array("ROLE_ADMIN", $userRoles, true)) {
-                        return !in_array("ROLE_ADMIN", $subject->getRoles(), true) && !in_array("ROLE_SUPER_ADMIN", $subject->getRoles(), true);
+                        return !in_array("ROLE_ADMIN", $subject->getRoles()) || !in_array("ROLE_SUPER_ADMIN", $subject->getRoles());
+                    
+                        //return !in_array("ROLE_ADMIN", $subject->getRoles(), true) && in_array("ROLE_SUPER_ADMIN", $subject->getRoles(), true);                        
                         //!false && !true => false; !false && !false => true, !true && !false => false, !true && !true => false
                     }
 

@@ -17,7 +17,8 @@ use Symfony\Component\Validator\Constraints\PasswordStrength;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
-#[UniqueEntity(["username", "email"], groups: ["user:update"])]
+#[UniqueEntity(["email"], groups: ["registration", "user:update"])]
+#[UniqueEntity(["username"], groups: ["registration", "user:update"])]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]

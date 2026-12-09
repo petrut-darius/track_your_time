@@ -4,17 +4,19 @@ namespace App\Controller;
 
 use App\Entity\Friendship;
 use App\Entity\User;
+use App\Message\LiveNotificationMessage;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Finder\Exception\AccessDeniedException;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 
 final class FriendController extends AbstractController
 {
-    public function __construct(private EntityManagerInterface $em)
+    public function __construct(private EntityManagerInterface $em, private MessageBusInterface $bus)
     {
     }
 
@@ -75,6 +77,13 @@ final class FriendController extends AbstractController
         $this->em->persist($friendship);
         $this->em->flush();
 
+        $this->bus->dispatch(new LiveNotificationMessage(
+            "friendship-sent",
+            $user->getId(),
+            $user->getUsername() . " has sent you a friend request!",
+            $friend->getId(),
+        ));
+
         return $this->json([
             "data" => [
                 "message" => "Friend request pending.",
@@ -96,6 +105,25 @@ final class FriendController extends AbstractController
         $friendship->setStatus("accepted");
 
         $this->em->flush();
+
+        $friendships = $this->em->getRepository(Friendship::class)->createQueryBuilder('f')
+                                                                    ->andWhere("f.status = :status")
+                                                                    ->andWhere("f.user = :user OR f.friend = :user")
+                                                                    ->setParameter("status", "accepted")
+                                                                    ->setParameter("user", $user)
+                                                                    ->getQuery()
+                                                                    ->getResult();
+
+        foreach($friendships as $friend) {
+            $friendId = $friend->getOtherUser($user)->getId();
+
+            $this->bus->dispatch(new LiveNotificationMessage(
+                "friendship-accepted",
+                $user->getId(),
+                $user->getUsername() . " has accepted you friend request!",
+                $friendId,
+            ));
+        }
 
         return $this->json([
             "data" => [

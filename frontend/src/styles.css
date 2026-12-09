@@ -4,9 +4,17 @@
 @import '@domternal/theme';
 @plugin "@tailwindcss/typography";
 
+@font-face {
+    font-family: thepdi;
+    font-style: normal;
+    font-display: swap;
+    src: url("Thepdi-Regular.ttf") format("truetype");
+}
+
 @theme {
     --color-brand: #EB0046;
     --breakpoint-tablet: 930px;
+    --font-thepdi: "thepdi", sans-serif;
 }
 
 .error {

@@ -82,17 +82,18 @@ final class RegistrationController extends AbstractController
 
         if($violations->count() > 0) {
             foreach($violations as $violation) {
-                $errors[$violation->getPropertyPath()] = $violation->getMessage();
+                //$errors => ["plainPassword(cause it looks on the object, and there it gets the propery name, no on the serializer)]
+                $errors[$violation->getPropertyPath()][] = $violation->getMessage();
             }
 
             return $this->json([
-                "errors" => $errors,
+                "data" => $errors,
             ], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         $plainPassword = $user->getPlainPassword();
         if ($plainPassword === null) {
-            return $this->json(["errors" => ["plainPassword" => "This value should not be blank."]], Response::HTTP_UNPROCESSABLE_ENTITY);
+            return $this->json(["data" => ["plainPassword" => ["This value should not be blank."]]], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         $user->setPassword($passwordHasher->hashPassword($user, $user->getPlainPassword()));

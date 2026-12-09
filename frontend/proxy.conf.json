@@ -1,6 +1,6 @@
 {
   "/api": {
-    "target": "https://track-your-time.ddev.site:33001",
+    "target": "https://track-your-time.ddev.site:30001",
     "secure": false,
     "changeOrigin": true
   },
@@ -10,7 +10,7 @@
     "changeOrigin": true
   },
   "/uploads": {
-    "target": "https://track-your-time.ddev.site:33001",
+    "target": "https://track-your-time.ddev.site:30001",
     "secure": false,
     "changeOrigin": true
   }

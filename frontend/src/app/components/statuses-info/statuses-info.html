@@ -1,4 +1,4 @@
-<section class="w-[60%] mx-auto p-10 space-y-10">
+<section class="w-auto sm:w-[60%] mx-auto p-10 space-y-10">
     <h1 class="text-4xl text-center">Circuit Status</h1>
 
     <div class="space-y-2.5 rounded-md border px-10 py-5 border-gray-200 shadow-md shadow-gray-400">
@@ -19,8 +19,12 @@
                 @for (status of statuses; track status.name) {
                     @if (status.circuit.length) {
                         <div>
-                            <b>{{status.name}}</b>&nbsp;&nbsp;&nbsp;<button (click)="toggleCircuits(status.name)">Toggle circuits.</button>
                             
+                            <div [class]="expanded().has(status.name) ? 'bg-brand text-white' : 'bg-white text-black'" class="sticky top-10 px-2.5 py-7.5 rounded-md transition-all">
+                                <b>{{status.name}}</b>&nbsp;&nbsp;&nbsp;
+                                <button [class]="expanded().has(status.name) ? 'bg-white text-brand hover:shadow-white' : 'bg-brand text-white hover:shadow-brand'" class="px-1 py-2.5 rounded-md hover:scale-105 hover:shadow-md transition-all" (click)="toggleCircuits(status.name)">Toggle circuits.</button>
+                            </div>
+
                             @if (expanded().has(status.name)) {
                                 <div class="my-10 space-y-4">
                                     @for (circuit of status.circuit; track circuit.name) {

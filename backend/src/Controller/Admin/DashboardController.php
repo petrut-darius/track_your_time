@@ -19,9 +19,6 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[AdminDashboard(routePath: '/admin-trackyourtime', routeName: 'admin')]
 class DashboardController extends AbstractDashboardController
 {
-    #[IsGranted(
-        new Expression("is_granted('ROLE_ADMIN') or is_granted('ROLE_SUPER_ADMIN')"),
-    )]
     public function index(): Response
     {
         //return parent::index();

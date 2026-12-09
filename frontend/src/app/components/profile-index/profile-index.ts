@@ -26,7 +26,7 @@ export class ProfileIndex {
   data = signal<AddFriendResponse | null>(null);
   error = signal<string| null>(null);
 
-  //isOwnProfile = toSignal(this.isOwnProfile$, {initialValue: false});
+  message = "";
 
   protected readonly enviroment = "/uploads/";
 
@@ -68,6 +68,7 @@ export class ProfileIndex {
       next: (response) => {
         this.data.set(response);
         this.loading.set(false);
+        this.message = "Friend request pending.";
       },
       error: (err: HttpErrorResponse) => {
         if(err.status === 409) {

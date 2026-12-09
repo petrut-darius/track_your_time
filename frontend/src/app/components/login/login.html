@@ -24,6 +24,10 @@
         </div>
       </div>
 
+      @if (errorMessage) {
+        <span class="error">{{ errorMessage }}</span>
+      }
+
       <div>
         <button type="submit" class="p-2 bg-gray-200 shadow-md shadow-gray-400 w-full">Sign in</button>
       </div>

@@ -3,11 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\CircuitTimeRepository;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Attribute\Context;
 use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
 
 #[ORM\Entity(repositoryClass: CircuitTimeRepository::class)]
 class CircuitTime
@@ -35,7 +32,7 @@ class CircuitTime
     #[Groups(["circuit-time:read", "circuit-time:create"])]
     private ?int $seconds = null;
 
-    #[ORM\ManyToOne(inversedBy: 'yes')]
+    #[ORM\ManyToOne(inversedBy: 'circuitTimes')]
     #[ORM\JoinColumn(nullable: false)]
     #[Groups(["circuit-time:read"])]
     private ?Car $car = null;

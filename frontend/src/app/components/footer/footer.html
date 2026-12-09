@@ -1,12 +1,19 @@
-<footer class=" mt-10 rounded-md border px-10 py-5 border-gray-200 shadow-md shadow-gray-400">
-    <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
-        <span class="text-sm text-body sm:text-center">© 2026 TrackYourTime. All Rights Reserved.</span>
+<footer class=" mt-10 rounded-tl-md rounded-tr-md border px-10 py-5 border-gray-200 shadow-md shadow-gray-400">
+    <div class="w-full mx-auto max-w-7xl p-4 md:flex md:items-center md:justify-between">
+        <span class="text-sm text-body sm:text-center"><a [routerLink]="['/']" class="hover:cursor-pointer">© 2026 TrackYourTime. All Rights Reserved.</a></span>
         <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-body sm:mt-0">
-            <li class="transition hover:text-white hover:bg-brand py-1 px-2 rounded-sm" routerLinkActive="bg-black text-white" [routerLinkActiveOptions]="{ exact: true }"><a routerLink="/">Home</a></li>
-            <li class="transition hover:text-white hover:bg-brand py-1 px-2 rounded-sm" routerLinkActive="bg-black text-white"><a routerLink="/circuits">Circuits</a></li>
-            <li class="transition hover:text-white hover:bg-brand py-1 px-2 rounded-sm" routerLinkActive="bg-black text-white"><a routerLink="/cars">Cars</a></li>
+            <li class="transition-all hover:text-white hover:bg-brand py-1 px-2 rounded-sm hover:scale-115" routerLinkActive="underline decoration-brand" [routerLinkActiveOptions]="{ exact: true }"><a routerLink="/">Home</a></li>
+            <li class="transition-all hover:text-white hover:bg-brand py-1 px-2 rounded-sm hover:scale-115" routerLinkActive="underline decoration-brand"><a routerLink="/circuits">Circuits</a></li>
+            <li class="transition-all hover:text-white hover:bg-brand py-1 px-2 rounded-sm hover:scale-115" routerLinkActive="underline decoration-brand"><a routerLink="/cars">Cars</a></li>
             @if (authService.user$ | async; as user) {
-                <li class="transition hover:text-white hover:bg-brand py-1 px-2 rounded-sm" routerLinkActive="bg-black text-white"><a [routerLink]="['/profile', user.id]">Profile</a></li>
+                <li class="transition-all hover:text-white hover:bg-brand py-1 px-2 rounded-sm hover:scale-115" routerLinkActive="bg-brand">
+                    <a [routerLink]="['/profile', user.id]">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700 hover:text-brand transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
             }
         </ul>
     </div>

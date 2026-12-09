@@ -22,6 +22,9 @@ export class Friends implements OnInit{
   private friendsData$ = new BehaviorSubject<FriendData[] | null>(null);
   readonly friends$ = this.friendsData$.asObservable();
 
+  private friendsRequestsData$ = new BehaviorSubject<FriendData[] | null>(null);
+  readonly friendRequests$ = this.friendsRequestsData$.asObservable();
+
   ngOnInit(): void {
     this.friendsService.getFriends().pipe(
       tap((response) => {
@@ -32,19 +35,40 @@ export class Friends implements OnInit{
         return of(null);
       }),
     ).subscribe();
-  }
 
-  friendRequests$ = this.friendsService.getFriendRequests().pipe(
-    catchError((err: HttpErrorResponse) => {
-      console.error("Failed to load pending friend requests", err.status, err.message);
-      return of(null);
-    })
-  )
+    this.friendsService.getFriendRequests().pipe(
+      tap((response) => {
+        this.friendsRequestsData$.next(response);
+      }),
+      catchError((err: HttpErrorResponse) => {
+        console.error('Failed to load friends', err.status, err.message);
+        return of(null);
+      }),
+    ).subscribe();
+  }
 
   acceptFriendRequest(id: number): void {
     this.friendsService.acceptFriendRequest(id).subscribe({
       next: ((response) => {
         this.data.set(response);
+        this.friendsService.getFriends().pipe(
+          tap((response) => {
+            this.friendsData$.next(response);
+          }),
+          catchError((err: HttpErrorResponse) => {
+            console.error('Failed to load friends', err.status, err.message);
+            return of(null);
+          }),
+        ).subscribe();
+        this.friendsService.getFriendRequests().pipe(
+          tap((response) => {
+            this.friendsRequestsData$.next(response);
+          }),
+          catchError((err: HttpErrorResponse) => {
+            console.error("Failed to load pending friend requests", err.status, err.message);
+            return of(null);
+          })
+        ).subscribe();
       }),
       error: (err: HttpErrorResponse) => {
         this.error.set("Could not accept friend request. Try again.");

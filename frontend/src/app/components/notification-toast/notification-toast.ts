@@ -53,6 +53,14 @@ export class NotificationToast implements OnInit, OnDestroy {
 
     if (notification.type === 'profile-edit' && notification.targetId) {
       this.router.navigate(['/profile', notification.targetId]);
+    } else if(notification.type === "car-create" && notification.targetId) {
+      this.router.navigate(["/cars", notification.targetId]);
+    } else if(notification.type === "car-update" && notification.targetId) {
+      this.router.navigate(["/cars", notification.targetId]);
+    } else if(notification.type === "friendship-sent" && notification.targetId) {
+      this.router.navigate(["/profile", notification.targetId]);
+    } else if(notification.type === "friendship-accepted" && notification.targetId) {
+      this.router.navigate(["/profile", notification.targetId]);
     }
   }
 

@@ -1,10 +1,21 @@
 @if (user$ | async; as user) {
 <section>
     <div class="sm:w-[50%] mx-auto py-10 px-20">
-        <div class="flex flex-col tablet:flex-row  items-center justify-around">
+        <div class="flex flex-col xl:space-x-10 xl:flex-row  items-center justify-around">
             <div class="text-center">
                 @if (user.avatar) {
                     <img [src]="enviroment + 'profile/' + user.avatar" alt="profile picture" width="300" class="rounded-4xl">
+                } @else {
+                    <svg width="300px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
+                        viewBox="0 0 60.671 60.671" xml:space="preserve">
+                    <g>
+                        <g>
+                            <ellipse style="fill:#010002;" cx="30.336" cy="12.097" rx="11.997" ry="12.097"/>
+                            <path style="fill:#010002;" d="M35.64,30.079H25.031c-7.021,0-12.714,5.739-12.714,12.821v17.771h36.037V42.9
+                                C48.354,35.818,42.661,30.079,35.64,30.079z"/>
+                        </g>
+                    </g>
+                    </svg>
                 }
             </div>
 
@@ -25,15 +36,19 @@
                             <p>You are friends.</p>
                         }
                         @case ('pending') {
-                            <p>Friend request pending.</p>//link to friends
+                            <p>Friend request pending.</p>
                         }
                         @default {
-                            <button class="p-2 bg-gray-200 shadow-md shadow-gray-400 w-fit" (click)="addFriend()">
-                                {{ loading() ? 'Sending...' : 'Add friend.' }}
-                            </button>
+                            @if(message) {
+                                <p>{{message}}</p>
+                            } @else {
+                                <button class="p-2 bg-gray-200 shadow-md shadow-gray-400 w-fit" (click)="addFriend()">
+                                    {{ loading() ? 'Sending...' : 'Add friend.' }}
+                                </button>
                             @if (error()) {
                                 <p class="error">{{ error() }}</p>
                             }
+                            } 
                         }
                     }
                 }
@@ -43,14 +58,21 @@
 </section>
     @if(userCars$ | async; as cars) {
         <section>
-            <div>
+            <div class="space-y-4">
                 @for (car of cars; track car.id) {
-                    <div class="xl:w-[60%] mx-auto p-10 xl:flex xl:items-center rounded-xl border border-gray-200 shadow-md shadow-gray-400">
-                        <div class="w-[50%] mx-auto">
-                            <img [src]="enviroment + 'car/' + car.photos[0]" alt="first image of car" class="rounded-xl border border-gray-200 shadow-md shadow-gray-400">
+                    <div class="w-[90%] xl:w-[60%] mx-auto p-10 xl:flex xl:items-center rounded-xl border border-gray-200 shadow-md shadow-gray-400">
+                        <div class="mx-auto">
+
+                            @if(car.photos) {
+                                <img [src]="enviroment + 'car/' + car.photos[0]" alt="first image of car" class="rounded-xl border border-gray-200 shadow-md shadow-gray-400">
+                            } @else {
+                                <svg width="300px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 8L5.72187 10.2682C5.90158 10.418 6.12811 10.5 6.36205 10.5H17.6379C17.8719 10.5 18.0984 10.418 18.2781 10.2682L21 8M6.5 14H6.51M17.5 14H17.51M8.16065 4.5H15.8394C16.5571 4.5 17.2198 4.88457 17.5758 5.50772L20.473 10.5777C20.8183 11.1821 21 11.8661 21 12.5623V18.5C21 19.0523 20.5523 19.5 20 19.5H19C18.4477 19.5 18 19.0523 18 18.5V17.5H6V18.5C6 19.0523 5.55228 19.5 5 19.5H4C3.44772 19.5 3 19.0523 3 18.5V12.5623C3 11.8661 3.18166 11.1821 3.52703 10.5777L6.42416 5.50772C6.78024 4.88457 7.44293 4.5 8.16065 4.5ZM7 14C7 14.2761 6.77614 14.5 6.5 14.5C6.22386 14.5 6 14.2761 6 14C6 13.7239 6.22386 13.5 6.5 13.5C6.77614 13.5 7 13.7239 7 14ZM18 14C18 14.2761 17.7761 14.5 17.5 14.5C17.2239 14.5 17 14.2761 17 14C17 13.7239 17.2239 13.5 17.5 13.5C17.7761 13.5 18 13.7239 18 14Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            }
                         </div>
                         <div class="px-10 p-5 space-y-4">
-                            <h3 class="text-2xl text-center">{{car.name}}//different font</h3>
+                            <h3 class="text-6xl text-center font-thepdi">{{car.name}}</h3>
                             <div class="p-5 border border-gray-200 shadow-md shadow-gray-400">
                                 <p>Horse power: <b>{{car.hp}}</b></p>
                             </div>
@@ -58,7 +80,7 @@
                                 <p [innerHTML]="car.story"></p>
                             </div>
                             <div class="pt-1">
-                                <a class="p-2 bg-gray-200 shadow-lg shadow-gray-400 w-fit" routerLink="/cars/{{car.id}}">See more...</a>
+                                <a class="p-2 bg-gray-200 shadow-lg shadow-gray-400 w-fit" [routerLink]="[`/cars/${car.id}`]">See more...</a>
                             </div>
                         </div>
                     </div>

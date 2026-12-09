@@ -8,11 +8,11 @@
                 <div class="space-y-1">
                     <input id="username" type="text" placeholder="Username..." formControlName="username" class="px-2 rounded-lg border border-gray-200 shadow shadow-gray-400 w-full" required>
         
-                    @if (registerForm.get("username")?.invalid && registerForm.get("username")?.touched) {
+                    @if (registerForm.controls.username.touched && registerForm.controls.username.hasError("min")) {
                         <span class="error">Username must be at least 3 characters.</span>
                     }
                     @if (registerForm.get("username")?.errors?.["server"]) {
-                        <span class="error">{{ registerForm.get("username")?.errors?.["server"] }}</span>
+                        <span class="error">Username taken.</span>
                     }
                 </div>
 
@@ -23,11 +23,11 @@
                 <div class="space-y-1">
                     <input id="email" type="email" placeholder="Email..." formControlName="email" class="px-2 rounded-lg border border-gray-200 shadow shadow-gray-400 w-full" required>
 
-                    @if (registerForm.get("email")?.invalid && registerForm.get("email")?.touched) {
+                    @if (registerForm.controls.email.touched && registerForm.controls.email.hasError("email")) {
                         <span class="error">Enter a valid email address.</span>
                     }
                     @if (registerForm.get("email")?.errors?.["server"]) {
-                        <span class="error">{{ registerForm.get("email")?.errors?.["server"] }}</span>
+                        <span class="error">You have an account.</span>
                     }
                 
                 </div>
@@ -68,7 +68,7 @@
                 <div class="space-y-1">
                     <input id="plain_password" type="password" placeholder="Password..." formControlName="plain_password" class="px-2 rounded-lg border border-gray-200 shadow shadow-gray-400 w-full" required>
         
-                    @if (registerForm.get("plain_password")?.invalid && registerForm.get("plain_password")?.touched) {
+                    @if (registerForm.get("plain_password")?.hasError("minlength") && registerForm.get("plain_password")?.touched) {
                         <span class="error">Password must be at least 8 characters.</span>
                     }
                     @if (registerForm.get("plain_password")?.errors?.["server"]) {

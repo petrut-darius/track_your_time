@@ -75,7 +75,6 @@ export class NotificationService implements OnDestroy {
       // Construct SSE URL with match parameter
       const streamUrl = new URL(subscription.hubUrl, window.location.origin);
       streamUrl.searchParams.set('match', subscription.topic);
-      streamUrl.searchParams.set('topic', subscription.topic);
 
       const response = await fetch(streamUrl.toString(), {
         signal,

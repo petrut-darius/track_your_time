@@ -103,7 +103,7 @@ export class CircuitsShow{
         }else if(err.status === 401) {
           this.errorMessage = "Your session expired. Please log in again.";
         } else {
-          this.errorMessage = "Something went wrong updating your profile.";
+          this.errorMessage = "Something went wrong, please contact thepdi.";
         }
       }),
     })

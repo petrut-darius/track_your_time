@@ -1,25 +1,30 @@
-<nav class="mx-auto my-7.5 tablet:my-10 rounded-4xl">
+<nav class="mx-auto my-7.5 tablet:my-10">
     <div class="tablet:flex items-center justify-around space-y-4 tablet:space-y-0">
-        <div class="tablet:w-[15%]">
-            <img src="trackyourtime_logo_red.svg" alt="Logo">
+        <div class="w-[60%] sm:w[40%] mx-auto tablet:m-0 tablet:w-[25%] lg:w-[20%]">
+            <a routerLink="/" class="hover:cursor-pointer"><img src="trackyourtime_logo_red.svg" alt="Logo"></a>
         </div>
-        <div class="bg-brand p-1.5 tablet:p-5 rounded-4xl">
+        <div class="bg-brand p-1.5 tablet:p-5 tablet:rounded-lg">
             <ul class="flex tablet:gap-8 justify-evenly">
-                <li class="text-white transition hover:bg-red-900 py-1 px-1 tablet:px-2 rounded-sm" routerLinkActive="bg-black" [routerLinkActiveOptions]="{ exact: true }"><a routerLink="/">Home</a></li>
-                <li class="text-white transition hover:bg-red-900 py-1 px-1 tablet:px-2 rounded-sm" routerLinkActive="bg-black"><a routerLink="/circuits">Circuits</a></li>
-                <li class="text-white transition hover:bg-red-900 py-1 px-1 tablet:px-2 rounded-sm" routerLinkActive="bg-black"><a routerLink="/cars">Cars</a></li>
+                <li class="text-white py-1 px-1 tablet:px-2 rounded-sm hover:scale-115 hover:bg-white hover:text-black transition-all" routerLinkActive="bg-white !text-black tablet:underline" [routerLinkActiveOptions]="{ exact: true }"><a routerLink="/">Home</a></li>
+                <li class="text-white py-1 px-1 tablet:px-2 rounded-sm hover:scale-115 hover:bg-white hover:text-black transition-all" routerLinkActive="bg-white !text-black tablet:underline"><a routerLink="/circuits">Circuits</a></li>
+                <li class="text-white py-1 px-1 tablet:px-2 rounded-sm hover:scale-115 hover:bg-white hover:text-black transition-all" routerLinkActive="bg-white !text-black tablet:underline" [routerLinkActiveOptions]="{ exact: true }"><a routerLink="/cars">Cars</a></li>
                 <!-- <li class="text-white transition hover:bg-red-900 py-1 px-1 tablet:px-2 rounded-sm"><a routerLink="/leaderboard">Leaderboard</a></li> -->
-                <li class="text-white transition hover:bg-red-900 py-1 px-1 tablet:px-2 rounded-sm" routerLinkActive="bg-black"><a routerLink="/friends">Friends</a></li>
+                <li class="text-white py-1 px-1 tablet:px-2 rounded-sm hover:scale-115 hover:bg-white hover:text-black transition-all" routerLinkActive="bg-white !text-black tablet:underline"><a routerLink="/friends">Friends</a></li>
             </ul>
         </div>
         <div>
             @if (authService.user$ | async; as user) {
-            <ul class="flex gap-1 tablet:gap-4 justify-evenly items-center">
-                <li class="transition hover:text-white hover:bg-brand py-1 px-2 rounded-sm" routerLinkActive="bg-black text-white">
+            <ul class="flex gap-1 tablet:gap-4 justify-evenly items-center text-center">
+                <li class="hover:text-white hover:bg-brand py-1 px-2 rounded-sm hover:scale-115 transition-all" routerLinkActive="bg-brand text-white">
                     <a [routerLink]="['/cars/create']">Add car</a>
                 </li>
-                <li class="transition hover:text-white hover:bg-brand py-1 px-2 rounded-sm" routerLinkActive="bg-black text-white">
-                    <a [routerLink]="['/profile', user.id]">Profile</a>
+                <li class="hover:text-white hover:bg-brand py-1 px-2 rounded-sm hover:scale-115 transition-all" routerLinkActive="bg-brand">
+                    <a [routerLink]="['/profile', user.id]">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700 hover:text-brand transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
                 </li>
 
                 <!-- Notification Bell & Dropdown -->
@@ -27,10 +32,10 @@
                     <button 
                         type="button" 
                         (click)="toggleNotifications()" 
-                        class="relative p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition focus:outline-none cursor-pointer"
+                        class="relative p-1.5 rounded-full hover:bg-black hover:scale-115 transition-all focus:outline-none cursor-pointer"
                         aria-label="Notifications"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700 hover:text-brand transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700 hover:text-brand transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                         </svg>
 
@@ -42,7 +47,7 @@
                     </button>
 
                     @if (isNotificationsOpen()) {
-                        <div class="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-2xl z-50 overflow-hidden">
+                        <div class="absolute -left-4 -translate-x-1/2 sm:left-auto sm:translate-x-0 right-0 top-full mt-2 w-80 sm:w-96 bg-black rounded-xl shadow-2xl z-50 overflow-hidden">
                             <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-950">
                                 <div class="flex items-center gap-2">
                                     <h3 class="font-bold text-gray-900 dark:text-gray-100 text-sm">Notifications</h3>
@@ -75,7 +80,7 @@
                                     @for (notif of notificationService.notifications(); track notif.id) {
                                         <div 
                                             (click)="onNotificationClick(notif)" 
-                                            class="px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-800/60 cursor-pointer transition flex items-start gap-3"
+                                            class="px-4 py-3 hover:bg-brand hover:scale cursor-pointer transition-all flex items-start gap-3"
                                             [class.bg-brand/5]="!notif.readAt"
                                         >
                                             <div class="mt-1">
@@ -86,10 +91,10 @@
                                                 }
                                             </div>
                                             <div class="flex-1 min-w-0">
-                                                <p class="text-sm text-gray-800 dark:text-gray-200" [class.font-semibold]="!notif.readAt">
+                                                <p class="text-sm text-white" [class.font-semibold]="!notif.readAt">
                                                     {{ notif.content }}
                                                 </p>
-                                                <span class="text-[11px] text-gray-400 mt-0.5 block">
+                                                <span class="text-[11px] text-white mt-0.5 block">
                                                     {{ notif.type === 'profile-edit' ? 'Profile update' : notif.type }}
                                                 </span>
                                             </div>
@@ -101,12 +106,12 @@
                     }
                 </li>
 
-                <li class="transition hover:text-white hover:bg-brand py-1 px-2 rounded-sm">
+                <li class="hover:text-white hover:bg-brand py-1 px-2 rounded-sm hover:scale-115 transition-all">
                     <button (click)="onLogout()">Logout</button>
                 </li>
             </ul>
             } @else {
-            <ul class="flex gap-4">
+            <ul class="flex justify-center items-center gap-4">
                 <li class="transition hover:text-white hover:bg-brand py-1 px-2 rounded-sm" routerLinkActive="bg-black text-white">
                     <a [routerLink]="['/register']">Register</a>
                 </li>

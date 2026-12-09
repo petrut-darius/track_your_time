@@ -4,7 +4,9 @@ namespace App\Controller;
 
 use App\DTO\CarDTO;
 use App\Entity\Car;
+use App\Entity\Friendship;
 use App\Entity\User;
+use App\Message\LiveNotificationMessage;
 use App\Service\FileUploaderService;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\Pagination\Paginator;
@@ -23,6 +25,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use OpenApi\Attributes as OA;
 use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerInterface;
+use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Serializer\Exception\PartialDenormalizationException;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -33,7 +36,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 final class CarController extends AbstractController
 {
-    public function __construct(private EntityManagerInterface $em, #[Autowire(service: "App\Service\FileUploaderService.cars")] private FileUploaderService $fileUploader, private LoggerInterface $logger, private SerializerInterface $serializer, private ValidatorInterface $validator, #[Target("app.story_sanitizer")] private HtmlSanitizerInterface $storySanitizer)
+    public function __construct(private EntityManagerInterface $em, #[Autowire(service: "App\Service\FileUploaderService.cars")] private FileUploaderService $fileUploader, private LoggerInterface $logger, private SerializerInterface $serializer, private ValidatorInterface $validator, #[Target("app.story_sanitizer")] private HtmlSanitizerInterface $storySanitizer, private MessageBusInterface $bus)
     {
     }
 
@@ -202,6 +205,25 @@ final class CarController extends AbstractController
         $this->em->persist($car);
         $this->em->flush();
 
+        $friendships = $this->em->getRepository(Friendship::class)->createQueryBuilder('f')
+                                                                    ->andWhere("f.status = :status")
+                                                                    ->andWhere("f.user = :user OR f.friend = :user")
+                                                                    ->setParameter("status", "accepted")
+                                                                    ->setParameter("user", $user)
+                                                                    ->getQuery()
+                                                                    ->getResult();
+
+        foreach($friendships as $friend) {
+            $friendId = $friend->getOtherUser($user)->getId();
+
+            $this->bus->dispatch(new LiveNotificationMessage(
+                "car-create",
+                $car->getId(),
+                $user->getUsername() . " has added a new car!",
+                $friendId,
+            ));
+        }
+
         return $this->json([
             "data" => $car,
         ], Response::HTTP_CREATED, [], ["groups" => ["car:read"]]);
@@ -256,7 +278,7 @@ final class CarController extends AbstractController
         response: Response::HTTP_UNPROCESSABLE_ENTITY,
         description: "Validation errors"
     )]
-    public function edit(?Car $car, Request $request, Filesystem $fileSystem): Response
+    public function edit(?Car $car, Request $request, Filesystem $fileSystem, #[CurrentUser] User $user): Response
     {
         $violations = new ConstraintViolationList();
         $dto = new CarDTO();
@@ -343,6 +365,25 @@ final class CarController extends AbstractController
                         ], Response::HTTP_UNPROCESSABLE_ENTITY);
                 }
             }
+        }
+
+        $friendships = $this->em->getRepository(Friendship::class)->createQueryBuilder('f')
+                                                                    ->andWhere("f.status = :status")
+                                                                    ->andWhere("f.user = :user OR f.friend = :user")
+                                                                    ->setParameter("status", "accepted")
+                                                                    ->setParameter("user", $user)
+                                                                    ->getQuery()
+                                                                    ->getResult();
+
+        foreach($friendships as $friend) {
+            $friendId = $friend->getOtherUser($user)->getId();
+
+            $this->bus->dispatch(new LiveNotificationMessage(
+                "car-update",
+                $car->getId(),
+                $user->getUsername() . " has updated their car!",
+                $friendId,
+            ));
         }
 
         return $this->json([

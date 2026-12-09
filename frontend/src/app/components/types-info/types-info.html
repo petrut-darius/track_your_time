@@ -1,4 +1,4 @@
-<section class="w-[60%] mx-auto p-10 space-y-10">
+<section class="w-auto sm:w-[60%] mx-auto p-10 space-y-10">
     <h1 class="text-4xl text-center">Circuit Type</h1>
 
     <div class="space-y-2.5 rounded-md border px-10 py-5 border-gray-200 shadow-md shadow-gray-400">
@@ -19,14 +19,16 @@
                 @for (type of types; track type.name) {
                     @if (type.circuit.length) {
                         <div>
-                            <b>{{type.name}}</b>&nbsp;&nbsp;&nbsp;<button (click)="toggleCircuits(type.name)">Toggle circuits.</button>
-                            
+                            <div [class]="expanded().has(type.name) ? 'bg-brand text-white' : 'bg-white text-black'" class="sticky top-10 px-2.5 py-7.5 rounded-md transition-all">
+                                <b>{{type.name}}</b>&nbsp;&nbsp;&nbsp;
+                                <button [class]="expanded().has(type.name) ? 'bg-white text-brand hover:shadow-white' : 'bg-brand text-white hover:shadow-brand'" class="px-1 py-2.5 rounded-md hover:scale-105 hover:shadow-md transition-all" (click)="toggleCircuits(type.name)">Toggle circuits.</button>
+                            </div>
+                                
                             @if (expanded().has(type.name)) {
                                 <div class="my-10 space-y-4">
                                     @for (circuit of type.circuit; track circuit.name) {
-                                        <div class="flex justify-between items-center p-5 w-[80%] rounded-4xl border border-gray-200 shadow-md shadow-gray-400">
+                                        <div class="flex justify-between items-center p-5 w-auto sm:w-[80%] rounded-4xl border border-gray-200 shadow-md shadow-gray-400">
                                             <a routerLink="/circuits/{{circuit.id}}">{{circuit.name}}</a>
-                                            //link to country
                                             <img [src]="scrapedSite + circuit.country?.image_url" alt="country_image_of_circuit" width="50">
                                         </div>
                                     }
