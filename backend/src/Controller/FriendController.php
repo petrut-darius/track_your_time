@@ -132,20 +132,37 @@ final class FriendController extends AbstractController
         ], Response::HTTP_OK);
     }
 
-    #[Route("/api/remove-friend/{friendId}", name: "app_api_friend_delete", methods: ["DELETE"], requirements: ["id" => "\d+"])]
+    #[Route("/api/remove-friend/{friendId}", name: "app_api_friend_delete", methods: ["DELETE"], requirements: ["friendId" => "\d+"])]
     public function delete(#[CurrentUser] User $user, int $friendId): Response
     {
         $friend = $this->em->getRepository(User::class)->findOneBy(["id" => $friendId]);
 
 
         if($friend !== $user) { 
-            $friendship = $this->em->getRepository(Friendship::class)->findBetween($user, $friend);
-            $this->em->remove($friendship);
-            $this->em->flush();    
+            $friendship = $this->em->getRepository(Friendship::class)->createQueryBuilder('f')
+                                                                    ->andWhere("(f.status IN (:statuses))")
+                                                                    ->andWhere("(f.user = :user AND f.friend = :friend) OR (f.user = :friend AND f.friend = :user)")
+                                                                    ->setParameter("statuses", ["accepted", "pending"])
+                                                                    ->setParameter("user", $user)
+                                                                    ->setParameter("friend", $friend)
+                                                                    ->getQuery()
+                                                                    ->getOneOrNullResult();
+
+            if ($friendship !== null) {
+                $this->em->remove($friendship);
+                $this->em->flush();
+            }else{
+                return $this->json([
+                    "data" => [
+                        "friendship" => "Relationship does not exist.",
+                    ]
+                ], Response::HTTP_UNPROCESSABLE_ENTITY);
+            }
+
         }else{
             return $this->json([
                 "data" => [
-                    "friendship" => "The user can't delete a frienship with himself.(it shouldn't exist.)",
+                    "friendship" => "The user can't delete a friendship with himself.(it shouldn't exist.)",
                 ]
             ], Response::HTTP_UNPROCESSABLE_ENTITY);
         }

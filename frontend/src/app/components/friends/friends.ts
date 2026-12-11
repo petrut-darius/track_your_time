@@ -81,7 +81,24 @@ export class Friends implements OnInit{
     if(confirm("Are you sure you want to delete this relationship?")) {
       this.friendsService.removeFriendRequest(id).subscribe({
         next: ((response) => {
-          this.friendsData$.next(response);
+          this.friendsService.getFriends().pipe(
+            tap((response) => {
+              this.friendsData$.next(response);
+            }),
+            catchError((err: HttpErrorResponse) => {
+              console.error('Failed to load friends', err.status, err.message);
+              return of(null);
+            }),
+          ).subscribe();
+          this.friendsService.getFriendRequests().pipe(
+            tap((response) => {
+              this.friendsRequestsData$.next(response);
+            }),
+            catchError((err: HttpErrorResponse) => {
+              console.error("Failed to load pending friend requests", err.status, err.message);
+              return of(null);
+            })
+          ).subscribe();
         }),
         error: (err: HttpErrorResponse) => {
           this.error.set("Could not remove friend request. Try again.");
@@ -89,5 +106,6 @@ export class Friends implements OnInit{
       })
     }
   }
+
   protected readonly enviroment = "/uploads/profile/";
 }

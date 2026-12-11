@@ -9,11 +9,11 @@
             <div class="lg:w-[60%] rounded-md mx-auto my-10 p-5 space-y-6 border border-gray-200 shadow-md shadow-gray-400">
                 @for (friend of friends ; track friend.id) {
                     <div class="p-5 rounded-4xl mx-auto border border-gray-200 shadow-md shadow-gray-400">
-                        <div class="flex justify-evenly items-center">
+                        <div class="text-center md:flex md:justify-evenly md:items-center space-y-2 md:space-y-0">
                             @if (friend.friend.avatar) {
-                                <img [src]="enviroment + friend.friend.avatar" alt="avatar" width="300">
+                                <img [src]="enviroment + friend.friend.avatar" class="mx-auto md:mx-0" alt="avatar" width="300">
                             } @else {
-                                <svg width="150px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
+                                <svg class="mx-auto md:mx-0" width="150px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
                                     viewBox="0 0 60.671 60.671" xml:space="preserve">
                                     <g>
                                         <g>
@@ -25,7 +25,7 @@
                                 </svg>
                             }
                             
-                            <a [routerLink]="[`/profile/${friend.friend.id}`]" routerLinkActive="router-link-active">{{friend.friend.username}}</a>
+                            <a [routerLink]="[`/profile/${friend.friend.id}`]" class="block">{{friend.friend.username}}</a>
                             
                             <button class="bg-brand p-1 rounded text-white hover:cursor-pointer" (click)="removeFriendRequest(friend.friend.id)">Remove</button>
                         </div>
@@ -54,7 +54,7 @@
                         <p><a [routerLink]="[`/profile/${friendRequest.friend.id}`]" routerLinkActive="router-link-active" ><b>{{friendRequest.friend.username}}</b></a> wants to be your friend</p>
                         <div class="flex justify-evenly items-center">
                             <button class="bg-green-500" (click)="acceptFriendRequest(friendRequest.id)">Accept</button>&nbsp;
-                            <button class="bg-brand" (click)="removeFriendRequest(friendRequest.id)">Decline</button>
+                            <button class="bg-brand" (click)="removeFriendRequest(friendRequest.friend.id)">Decline</button>
                         </div>
                     </div>
                 
